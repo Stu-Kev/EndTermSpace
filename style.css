@@ -1,0 +1,134 @@
+:root {
+    --pixel-size: 1.75;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    overflow: hidden; /* Prevent scrolling */
+    transition: opacity 0.5s ease;
+}
+
+.fade-out {
+    opacity: 0; /* Fade out effect */
+}
+
+#game-container {
+    position: absolute; /* Use absolute positioning */
+    width: 100vw; /* Full width of the viewport */
+    height: 100vh; /* Full height of the viewport */
+    background-image: url(assets/img/background.png);
+    background-size: cover;
+}
+
+.player {
+    position: absolute;
+    width: calc(24px * var(--pixel-size));
+    height: calc(24px * var(--pixel-size));
+    bottom: 50px;
+    left: 50px;
+    background-image: url(assets/character/idle.png);
+    background-size: cover;
+    z-index: 10;
+}
+
+
+/* Apply walking animation when moving */
+.player.walking {
+    animation: walkRight 0.8s steps(5) infinite; /* Right walking animation */
+}
+
+.player.flipped {
+    transform: scaleX(-1); /* Flip the player for left movement */
+}
+
+
+.pixelart {
+    image-rendering: pixelated;
+}
+
+.platform {
+    position: absolute;
+    height: 20px;
+    z-index: 5;
+}
+
+.platform1 {
+    left: 0;
+    bottom: 0;
+    height: 50px; /* Position at the bottom of the game container */
+    width: 100%; /* Full width of the viewport */
+    background-image: url(assets/img/floor.png);
+}
+
+.platform2 {
+    left: 300px;
+    bottom: 125px;
+    width: 100px;
+    background-image: url(assets/img/platform.png);
+}
+
+.platform3 {
+    left: 600px;
+    bottom: 200px;
+    width: 200px;
+    background-image: url(assets/img/platform.png);
+}
+
+.platform4 {
+    left: 900px;
+    bottom: 175px;
+    width: 175px;
+    background-image: url(assets/img/platform.png);
+}
+
+.obstacle {
+    position: absolute;
+    width: 90px;
+    height: 50px;
+    background-image: url(assets/img/obstacle.png);
+    bottom: 50px; /* Position on the ground */
+    left: 425px; /* Position of the obstacle */
+    z-index: 5;
+}
+
+.obstacle2 {
+    position: absolute;
+    width: 40px;
+    height: 50px;
+    background-image: url(assets/img/obstacle.png);
+    bottom: 50px; /* Position on the ground */
+    left: 750px; /* Position of the obstacle */
+    z-index: 5;
+}
+
+#goal {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background-image: url(assets/img/Shipsboth.png);
+    background-size: cover;
+    bottom: 50px; /* Position on the ground */
+    left: 1250px; /* Position of the goal */
+    z-index: 10;
+}
+
+#goal-message {
+    position: absolute;
+    bottom: 110px;
+    left: 1250px;
+    color: white;
+    font-size: 12px;
+    display: none; /* Hidden by default */
+    text-align: center;
+    z-index: 20; /* Ensure it's above the goal */
+}
+
+#space-shooter-stage {
+    display: none; /* Hide the space shooter stage initially */
+}
+
